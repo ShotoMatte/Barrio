@@ -1,0 +1,1394 @@
+/* admin.css */
+
+/* Body and Layout */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    height: 100vh;
+    background-color: #f8f9fa;
+}
+
+/* Sidebar */
+#sidebar {
+    width: 250px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+#sidebar .sidebar-header {
+    border-bottom: 1px solid #495057;
+    background-color: #212529;
+}
+
+#sidebar .nav-link {
+    color: #adb5bd;
+    padding: 12px 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-radius: 5px;
+    margin: 5px 10px;
+}
+
+#sidebar .nav-link:hover, #sidebar .nav-link.active {
+    background-color: #495057;
+    color: #ffffff;
+}
+
+#sidebar .nav-link i {
+    margin-right: 10px;
+}
+
+/* Main Content */
+#main-content {
+    margin-left: 250px;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 250px);
+    transition: margin-left 0.3s ease;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Content Sections */
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-body i {
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    #sidebar {
+        width: 100%;
+        position: absolute;
+        left: -100%;
+    }
+
+    #sidebar.active {
+        left: 0;
+    }
+
+    #main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-body h5 {
+        font-size: 1rem;
+    }
+
+    .card-body p.h3 {
+        font-size: 1.5rem;
+    }
+}
+
+
+
+
+
+/* Custom CSS for News Section*/
+    #news-section {
+        background-color: #f8f9fa; /* Light gray background for subtle contrast */
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    }
+
+    /* News List Table */
+    #news-list .table {
+        margin-top: 20px;
+        border-collapse: separate; /* Allows for rounded corners */
+        border-spacing: 0;
+        border-radius: 8px;
+        overflow: hidden; /* Ensures rounded corners on table */
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Elevated shadow */
+    }
+
+    #news-list .table thead th {
+        background-color: #007bff; /* Bootstrap primary blue for header */
+        color: white;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 15px;
+        border: none;
+    }
+
+    #news-list .table tbody tr {
+        transition: background-color 0.3s ease; /* Smooth hover transition */
+    }
+
+    #news-list .table tbody tr:hover {
+        background-color: #e9ecef; /* Light hover color */
+    }
+
+    #news-list .table tbody td {
+        padding: 12px 15px;
+        vertical-align: middle; /* Centers content vertically */
+        border-bottom: 1px solid #dee2e6;
+        font-size: 14px;
+    }
+
+    /* Image Thumbnails in Table */
+    #news-list .table img {
+        max-width: 100px;
+        max-height: 100px;
+        object-fit: cover; /* Ensures images fit without distortion */
+        border-radius: 6px;
+        border: 2px solid #ddd;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); /* Subtle shadow for professionalism */
+        transition: transform 0.2s ease; /* Slight zoom on hover */
+    }
+
+    #news-list .table img:hover {
+        transform: scale(1.05); /* Gentle zoom effect */
+    }
+
+    /* Action Buttons */
+    #news-list .btn {
+        margin-right: 5px;
+        border-radius: 5px;
+        font-weight: 500;
+        transition: all 0.3s ease; /* Smooth transitions for hover */
+    }
+
+    #news-list .btn-warning {
+        background-color: #ffc107;
+        border-color: #ffc107;
+    }
+
+    #news-list .btn-warning:hover {
+        background-color: #e0a800;
+        border-color: #d39e00;
+        transform: translateY(-1px); /* Slight lift on hover */
+    }
+
+    #news-list .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    #news-list .btn-danger:hover {
+        background-color: #c82333;
+        border-color: #bd2130;
+        transform: translateY(-1px);
+    }
+
+    /* Responsive Design for Mobile */
+    @media (max-width: 768px) {
+        #news-list .table {
+            font-size: 12px; /* Smaller font for mobile */
+        }
+        #news-list .table thead th,
+        #news-list .table tbody td {
+            padding: 8px;
+        }
+        #news-list .table img {
+            max-width: 60px; /* Smaller images on mobile */
+            max-height: 60px;
+        }
+        #news-list {
+            overflow-x: auto; /* Horizontal scroll for wide tables */
+        }
+    }
+
+    /* Placeholder Text Styling */
+    #news-list p {
+        font-style: italic;
+        color: #6c757d;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+
+
+    /* Fix layout for News Table */
+    #news-list .table th:nth-child(1),  /* ID */
+    #news-list .table td:nth-child(1) {
+        width: 60px;
+        white-space: nowrap;
+    }
+
+    #news-list .table th:nth-child(2),  /* Title */
+    #news-list .table td:nth-child(2) {
+        width: 180px;
+    }
+
+    #news-list .table th:nth-child(3),  /* Publish Date */
+    #news-list .table td:nth-child(3) {
+        width: 200px;
+        white-space: nowrap;
+    }
+
+    #news-list .table th:nth-child(4),  /* Description */
+    #news-list .table td:nth-child(4) {
+        max-width: 280px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #news-list .table th:nth-child(5),  /* Image */
+    #news-list .table td:nth-child(5) {
+        width: 120px;
+        text-align: center;
+    }
+
+    #news-list .table th:nth-child(6),  /* Actions */
+    #news-list .table td:nth-child(6) {
+        width: 160px;
+        white-space: nowrap;
+    }
+
+    /* Force scroll on mobile instead of overlapping */
+    @media (max-width: 992px) {
+        #news-list {
+            overflow-x: auto;
+            display: block;
+        }
+    }
+
+
+    #news-section .btn-primary {
+        border-radius: 25px;
+        padding: 8px 18px;
+    }
+
+
+    #news-search {
+        padding-left: 40px;
+        background-image: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/icons/search.svg');
+        background-repeat: no-repeat;
+        background-position: 10px center;
+        background-size: 18px;
+    }
+
+
+
+/* ✅ Matching Design for Announcements Section */
+
+#announcements-section {
+    background-color: #f8f9fa; /* Light gray background for subtle contrast */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+}
+
+/* Table style like News */
+#announcement-list .table {
+    margin-top: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#announcement-list .table thead th {
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 15px;
+    border: none;
+}
+
+#announcement-list .table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+#announcement-list .table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+#announcement-list .table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 14px;
+}
+
+/* Action Buttons */
+#announcement-list .btn {
+    margin-right: 5px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#announcement-list .btn-warning:hover,
+#announcement-list .btn-danger:hover,
+#announcement-list .btn-primary:hover {
+    transform: translateY(-1px);
+}
+
+/* Responsive Table Scroll */
+@media (max-width: 992px) {
+    #announcement-list {
+        overflow-x: auto;
+        display: block;
+    }
+}
+
+
+/* Add Announcement Button Style Like News */
+#add-announcement-btn {
+    border-radius: 25px;
+    padding: 8px 18px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+}
+
+#add-announcement-btn i {
+    margin-right: 8px;
+}
+    
+
+#announcement-list table {
+    table-layout: fixed; /* Keeps clean layout distribution */
+    width: 100%;
+}
+
+#announcement-list th,
+#announcement-list td {
+    white-space: nowrap !important; /* Prevent text wrap */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+/* You can customize each column width */
+#announcement-list th:nth-child(1), 
+#announcement-list td:nth-child(1) { /* Title */
+    width: 20%;
+}
+
+#announcement-list th:nth-child(2),
+#announcement-list td:nth-child(2) { /* Date */
+    width: 20%;
+}
+
+#announcement-list th:nth-child(3),
+#announcement-list td:nth-child(3) { /* WHO */
+    width: 20%;
+}
+
+#announcement-list th:nth-child(4),
+#announcement-list td:nth-child(4) { /* Category */
+    width: 15%;
+}
+
+#announcement-list th:nth-child(5),
+#announcement-list td:nth-child(5) { /* Actions */
+    width: 25%;
+}
+
+
+
+#announcements-search {
+    padding-left: 40px;
+    background-image: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/icons/search.svg');
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 18px;
+}
+
+
+/* Marketplace Section Container */
+#marketplace-section {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Marketplace List Table */
+#marketplace-list .table {
+    margin-top: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#marketplace-list .table thead th {
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 15px;
+    border: none;
+}
+
+#marketplace-list .table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+#marketplace-list .table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+#marketplace-list .table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 14px;
+}
+
+/* Action Buttons */
+#marketplace-list .btn {
+    margin-right: 5px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#marketplace-list .btn-warning:hover,
+#marketplace-list .btn-danger:hover,
+#marketplace-list .btn-primary:hover {
+    transform: translateY(-1px);
+}
+
+/* Responsive Behavior */
+@media (max-width: 768px) {
+    #marketplace-list .table {
+        font-size: 12px;
+    }
+
+    #marketplace-list .table thead th,
+    #marketplace-list .table tbody td {
+        padding: 8px;
+    }
+
+    #marketplace-list {
+        overflow-x: auto;
+    }
+}
+
+/* Placeholder Styling */
+#marketplace-list p {
+    font-style: italic;
+    color: #6c757d;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Column Sizing (Optional) */
+#marketplace-list .table th:nth-child(1), 
+#marketplace-list .table td:nth-child(1) {
+    width: 200px;
+}
+#marketplace-list .table th:nth-child(2), 
+#marketplace-list .table td:nth-child(2) {
+    width: 100px;
+    white-space: nowrap;
+}
+#marketplace-list .table th:nth-child(3), 
+#marketplace-list .table td:nth-child(3) {
+    width: 180px;
+}
+#marketplace-list .table th:nth-child(4), 
+#marketplace-list .table td:nth-child(4) {
+    width: 150px;
+    white-space: nowrap;
+}
+#marketplace-list .table th:nth-child(5), 
+#marketplace-list .table td:nth-child(5) {
+    width: 160px;
+    white-space: nowrap;
+}
+
+/* Ensure scroll on smaller screens */
+@media (max-width: 992px) {
+    #marketplace-list {
+        overflow-x: auto;
+        display: block;
+    }
+}
+
+#marketplace-section .btn-primary {
+    border-radius: 25px;
+    padding: 8px 18px;
+}
+
+
+/* Left-aligned labels in SweetAlert form */
+.swal2-container .form-label,
+.text-start .form-label {
+    display: block;
+    text-align: left;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Horizontal scroll area for thumbnails */
+.mp-image-scroll {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    overflow-x: auto;
+    border: 1px dashed #e0e0e0;
+    border-radius: 8px;
+    align-items: center;
+    min-height: 120px;
+    background: #fff;
+}
+
+/* thumbnail wrapper */
+.edit-image-wrapper {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    cursor: grab;
+}
+
+/* dragged visual */
+.edit-image-wrapper.dragging {
+    opacity: 0.6;
+    outline: 2px dashed #007bff;
+}
+
+/* image inside thumb */
+.edit-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* X remove button - small circle in top-right */
+.remove-image-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+    opacity: 0;
+}
+
+/* show X on hover */
+.edit-image-wrapper:hover .remove-image-btn {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+/* dim removed thumbs */
+.edit-image-wrapper.removed {
+    opacity: 0.45;
+    filter: grayscale(60%);
+    pointer-events: none;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+    .edit-image-wrapper { width: 90px; height: 90px; }
+    .mp-image-scroll { min-height: 90px; gap: 8px; }
+}
+
+
+#listing-search {
+    padding-left: 40px;
+    background-image: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/icons/search.svg');
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 18px;
+}
+
+
+/* Custom CSS for Users Section*/
+
+/* Users Section Container */
+#users-section {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Users List Table */
+#users-list .table {
+    margin-top: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#users-list .table thead th {
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 15px;
+    border: none;
+}
+
+#users-list .table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+#users-list .table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+#users-list .table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 14px;
+}
+
+/* Action Buttons */
+#users-list .btn {
+    margin-right: 5px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#users-list .btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+}
+
+#users-list .btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+    transform: translateY(-1px);
+}
+
+#users-list .btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+#users-list .btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+    transform: translateY(-1px);
+}
+
+/* Placeholder Text Styling */
+#users-list p {
+    font-style: italic;
+    color: #6c757d;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Search Input */
+#users-search {
+    padding-left: 40px;
+    background-image: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/icons/search.svg');
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 18px;
+}
+
+/* Make Add Button Rounded */
+#add-user-btn {
+    border-radius: 25px;
+    padding: 8px 18px;
+}
+
+/* Fix column widths */
+#users-list .table th:nth-child(1),
+#users-list .table td:nth-child(1) {
+    width: 60px;
+    white-space: nowrap;
+}
+
+#users-list .table th:nth-child(2),
+#users-list .table td:nth-child(2) {
+    width: 100px;
+}
+
+#users-list .table th:nth-child(3),
+#users-list .table td:nth-child(3) {
+    width: 160px;
+}
+
+#users-list .table th:nth-child(4),
+#users-list .table td:nth-child(4) {
+    width: 80px;
+}
+
+#users-list .table th:nth-child(5),
+#users-list .table td:nth-child(5) {
+    width: 200px;
+}
+
+
+
+#users-list .btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+#users-list .btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+    transform: translateY(-1px);
+}
+
+#users-list .btn-success {
+    border-radius: 5px;
+}
+
+/* Responsive: Force horizontal scroll instead of squish */
+@media (max-width: 992px) {
+    #users-list {
+        overflow-x: auto;
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    #users-list .table {
+        font-size: 12px;
+    }
+
+    #users-list .table thead th,
+    #users-list .table tbody td {
+        padding: 8px;
+    }
+}
+
+
+/* FAQ Section Styling */
+#questions-section {
+    background-color: #f8f9fa; /* Light gray background */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Table style like News/Announcements */
+#faq-list .table {
+    margin-top: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#faq-list .table thead th {
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 15px;
+    border: none;
+}
+
+#faq-list .table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+#faq-list .table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+#faq-list .table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 14px;
+}
+
+/* Action Buttons */
+#faq-list .btn {
+    margin-right: 5px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#faq-list .btn-warning:hover,
+#faq-list .btn-danger:hover,
+#faq-list .btn-primary:hover {
+    transform: translateY(-1px);
+}
+
+/* Responsive Table Scroll */
+@media (max-width: 992px) {
+    #faq-list {
+        overflow-x: auto;
+        display: block;
+    }
+}
+
+/* Add FAQ Button Style Like News */
+#add-faq-btn {
+    border-radius: 25px;
+    padding: 8px 18px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+}
+
+#add-faq-btn i {
+    margin-right: 8px;
+}
+
+#faq-list table {
+    table-layout: fixed; /* Keeps clean layout distribution */
+    width: 100%;
+}
+
+#faq-list th,
+#faq-list td {
+    white-space: nowrap !important; /* Prevent text wrap */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+/* Customize each column width */
+#faq-list th:nth-child(1),
+#faq-list td:nth-child(1) { /* ID */
+    width: 30%;
+}
+
+#faq-list th:nth-child(2),
+#faq-list td:nth-child(2) { /* Question */
+    width: 40%;
+}
+
+#faq-list th:nth-child(3),
+#faq-list td:nth-child(3) { /* Answer */
+    width: 10%;
+}
+
+#faq-list th:nth-child(4),
+#faq-list td:nth-child(4) { /* Status */
+    width: 25%;
+}
+
+#faq-list th:nth-child(5),
+#faq-list td:nth-child(5) { /* Created At */
+    width: 25%;
+}
+
+
+
+/* Search Input Styling */
+#faq-search {
+    padding-left: 40px;
+    background-image: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/icons/search.svg');
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 18px;
+}
+
+
+/* Community Questions Section Styling */
+#community-questions-list {
+    background-color: #f8f9fa; /* Light gray background */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+/* Community Table Styling (matches FAQ table style) */
+#community-questions-list .table {
+    margin-top: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#community-questions-list .table thead th {
+    background-color: #28a745; /* Green header for community questions */
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 15px;
+    border: none;
+}
+
+#community-questions-list .table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+#community-questions-list .table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+#community-questions-list .table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 14px;
+    font-style: italic; /* Who asked column */
+    color: #6c757d;    /* grey text for asked by */
+}
+
+/* Action Buttons */
+#community-questions-list .btn {
+    margin-right: 5px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#community-questions-list .btn-success:hover {
+    transform: translateY(-1px);
+}
+
+/* Responsive Table Scroll */
+@media (max-width: 992px) {
+    #community-questions-list {
+        overflow-x: auto;
+        display: block;
+    }
+}
+
+/* Answer Button Styling */
+.answer-question-btn {
+    border-radius: 25px;
+    padding: 8px 18px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.answer-question-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Toggle Buttons Styling */
+#show-faq-btn,
+#show-community-btn {
+    border-radius: 25px;
+    padding: 8px 18px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#show-faq-btn:hover,
+#show-community-btn:hover {
+    transform: translateY(-1px);
+}
+
+#community-questions-list th:nth-child(2),
+#community-questions-list td:nth-child(2) { /* Actions column */
+    width: 10%; /* increase to give more space for buttons */
+}
+
+#community-questions-list th:nth-child(7),
+#community-questions-list td:nth-child(7) { /* Actions column */
+    width: 25%; /* increase to give more space for buttons */
+}
+
+
+
+/* ✅ Matching Design for Certificates Section */
+
+#certificates-section {
+    background-color: #f8f9fa; /* Light gray background for subtle contrast */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+}
+
+/* Table style like News / Announcements */
+#certificate-list .table {
+    margin-top: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#certificate-list .table thead th {
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 15px;
+    border: none;
+}
+
+#certificate-list .table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+#certificate-list .table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+#certificate-list .table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 14px;
+}
+
+/* Action Buttons */
+#certificate-list .btn {
+    margin-right: 5px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#certificate-list .btn-success:hover,
+#certificate-list .btn-danger:hover,
+#certificate-list .btn-primary:hover {
+    transform: translateY(-1px);
+}
+
+/* Responsive Table Scroll */
+@media (max-width: 992px) {
+    #certificate-list {
+        overflow-x: auto;
+        display: block;
+    }
+}
+
+/* Optional: Add Certificate Button Style */
+#add-certificate-btn {
+    border-radius: 25px;
+    padding: 8px 18px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+}
+
+#add-certificate-btn i {
+    margin-right: 8px;
+}
+
+/* Fixed table layout and column widths */
+#certificate-list table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+#certificate-list th,
+#certificate-list td {
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+/* Customize each column width */
+#certificate-list th:nth-child(1),
+#certificate-list td:nth-child(1) { /* Resident Name */
+    width: 20%;
+}
+
+#certificate-list th:nth-child(2),
+#certificate-list td:nth-child(2) { /* Certificate Type */
+    width: 15%;
+}
+
+#certificate-list th:nth-child(3),
+#certificate-list td:nth-child(3) { /* Purpose */
+    width: 15%;
+}
+
+#certificate-list th:nth-child(4),
+#certificate-list td:nth-child(4) { /* Requirements */
+    width: 15%;
+}
+
+#certificate-list th:nth-child(5),
+#certificate-list td:nth-child(5) { /* Status */
+    width: 10%;
+}
+
+#certificate-list th:nth-child(6),
+#certificate-list td:nth-child(6) { /* Actions */
+    width: 15%;
+}
+
+#certificate-list th:nth-child(7),
+#certificate-list td:nth-child(7) { /* Actions */
+    width: 30%;
+}
+/* Search input styling */
+#certificates-search {
+    padding-left: 40px;
+    background-image: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/icons/search.svg');
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 18px;
+}
+
+/* ✅ Fundraising Section Styling */
+
+#fundraising-section {
+    background-color: #f8f9fa; /* Light gray background for subtle contrast */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+}
+
+/* Fundraising List Table */
+#fundraising-list .table {
+    margin-top: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#fundraising-list .table thead th {
+    background-color: #007bff; /* Bootstrap primary blue for header */
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 15px;
+    border: none;
+}
+
+#fundraising-list .table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+#fundraising-list .table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+#fundraising-list .table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 14px;
+}
+
+/* Image Thumbnails in Table */
+#fundraising-list .table img {
+    max-width: 100px;
+    max-height: 100px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+}
+
+#fundraising-list .table img:hover {
+    transform: scale(1.05);
+}
+
+/* Status Badge Styling */
+#fundraising-list .badge {
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+#fundraising-list .badge.bg-success {
+    background-color: #28a745 !important;
+}
+
+#fundraising-list .badge.bg-warning {
+    background-color: #ffc107 !important;
+    color: #212529 !important;
+}
+
+#fundraising-list .badge.bg-secondary {
+    background-color: #6c757d !important;
+}
+
+/* Action Buttons */
+#fundraising-list .btn {
+    margin-right: 5px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#fundraising-list .btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+}
+
+#fundraising-list .btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+    transform: translateY(-1px);
+}
+
+#fundraising-list .btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+#fundraising-list .btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+    transform: translateY(-1px);
+}
+
+/* Fixed table layout and column widths */
+#fundraising-list table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+#fundraising-list th,
+#fundraising-list td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+#fundraising-list th:nth-child(1),
+#fundraising-list td:nth-child(1) { /* Title */
+    width: 20%;
+}
+
+#fundraising-list th:nth-child(2),
+#fundraising-list td:nth-child(2) { /* Status */
+    width: 5%;
+    text-align: center;
+}
+
+#fundraising-list th:nth-child(3),
+#fundraising-list td:nth-child(3) { /* Created By */
+    width: 14%;
+    white-space: nowrap;
+}
+
+#fundraising-list th:nth-child(4),
+#fundraising-list td:nth-child(4) { /* Created At */
+    width: 16%;
+    white-space: nowrap;
+}
+
+#fundraising-list th:nth-child(5),
+#fundraising-list td:nth-child(5) { /* Image */
+    width: 14%;
+    text-align: center;
+}
+
+#fundraising-list th:nth-child(6),
+#fundraising-list td:nth-child(6) { /* Actions */
+    width: 20%;
+    white-space: nowrap;
+}
+
+/* Add Fundraising Button Style */
+#add-fundraising-btn {
+    border-radius: 25px;
+    padding: 8px 18px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+}
+
+#add-fundraising-btn i {
+    margin-right: 8px;
+}
+
+/* Search Input Styling */
+#fundraising-search {
+    padding-left: 40px;
+    background-image: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/icons/search.svg');
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 18px;
+}
+
+/* Placeholder Text Styling */
+#fundraising-list p {
+    font-style: italic;
+    color: #6c757d;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 768px) {
+    #fundraising-list .table {
+        font-size: 12px;
+    }
+    
+    #fundraising-list .table thead th,
+    #fundraising-list .table tbody td {
+        padding: 8px;
+    }
+    
+    #fundraising-list .table img {
+        max-width: 60px;
+        max-height: 60px;
+    }
+}
+
+/* Force scroll on mobile instead of overlapping */
+@media (max-width: 992px) {
+    #fundraising-list {
+        overflow-x: auto;
+        display: block;
+    }
+}
